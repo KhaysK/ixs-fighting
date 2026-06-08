@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fight Club IXS — Зал боевых искусств</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #9B2A00;
+    --red-dark: #6B1A00;
+    --red-bright: #C43A00;
+    --cream: #D4B896;
+    --gold: #C9A84C;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1A1A1A;
+    --white: #F0EAE0;
+    --gray: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Oswald', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 64px;
+    background: rgba(10,10,10,0.92);
+    border-bottom: 2px solid var(--red-dark);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--cream);
+    letter-spacing: 2px;
+    position: relative;
+    line-height: 1;
+  }
+
+  .logo-mark .x-cross {
+    color: var(--red);
+    position: relative;
+  }
+
+  .logo-mark .x-cross::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: var(--red);
+    opacity: 0.15;
+    transform: rotate(2deg);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--cream); }
+
+  .nav-cta {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    font-weight: 600 !important;
+    letter-spacing: 2px;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--red-bright) !important; color: var(--white) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding-top: 64px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 70% 50%, rgba(155,42,0,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(155,42,0,0.10) 0%, transparent 60%),
+      var(--black);
+  }
+
+  /* Dripping red paint lines */
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(180deg, var(--red-dark) 0%, transparent 100%),
+      repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 120px,
+        rgba(155,42,0,0.06) 120px,
+        rgba(155,42,0,0.06) 121px
+      );
+    background-size: 100% 3px, 100% 100%;
+    background-repeat: no-repeat;
+    opacity: 0.4;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  .hero-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(110px, 22vw, 240px);
+    line-height: 0.85;
+    letter-spacing: -4px;
+    color: var(--cream);
+    position: relative;
+    display: inline-block;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s forwards;
+  }
+
+  .hero-logo .i-letter { color: var(--cream); }
+  .hero-logo .x-letter {
+    color: var(--red);
+    display: inline-block;
+    position: relative;
+  }
+  .hero-logo .x-letter::after {
+    content: 'X';
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    color: var(--red-dark);
+    z-index: -1;
+  }
+  .hero-logo .s-letter { color: var(--cream); }
+
+  .hero-tagline {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(14px, 3vw, 22px);
+    font-weight: 300;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-top: 12px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.6s forwards;
+  }
+
+  .hero-tagline span {
+    color: var(--red);
+    font-weight: 600;
+  }
+
+  .hero-divider {
+    width: 80px;
+    height: 3px;
+    background: var(--red);
+    margin: 28px auto;
+    clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+    opacity: 0;
+    animation: fadeUp 0.6s 0.7s forwards;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.8s forwards;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s 1s forwards;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    padding: 14px 36px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    background: var(--red-bright);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--cream);
+    padding: 14px 36px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(212,184,150,0.3);
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--cream);
+    color: var(--white);
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s 1.5s forwards;
+  }
+
+  .scroll-hint span {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(180deg, var(--red), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-full {
+    max-width: none;
+    padding: 100px 0;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: var(--red);
+    display: inline-block;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 80px);
+    line-height: 0.9;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  /* ─── DISCIPLINES ─── */
+  .disciplines-section {
+    background: var(--dark);
+    border-top: 1px solid rgba(155,42,0,0.3);
+    border-bottom: 1px solid rgba(155,42,0,0.3);
+  }
+
+  .disciplines-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 40px;
+  }
+
+  .disciplines-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .discipline-card {
+    background: var(--black);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+    border-top: 3px solid transparent;
+  }
+
+  .discipline-card:hover {
+    background: rgba(155,42,0,0.08);
+    border-top-color: var(--red);
+  }
+
+  .discipline-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 60px; height: 60px;
+    background: var(--red);
+    opacity: 0.06;
+    clip-path: polygon(100% 0%, 0% 0%, 100% 100%);
+    transition: opacity 0.3s;
+  }
+
+  .discipline-card:hover::before { opacity: 0.15; }
+
+  .disc-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .disc-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--cream);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+
+  .disc-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--gray);
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── TRAINER ─── */
+  .trainer-section {
+    position: relative;
+  }
+
+  .trainer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .trainer-visual {
+    position: relative;
+  }
+
+  .trainer-photo-frame {
+    aspect-ratio: 3/4;
+    background: var(--dark2);
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+  }
+
+  .trainer-photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+    background: linear-gradient(135deg, var(--dark2), rgba(155,42,0,0.1));
+  }
+
+  .trainer-photo-placeholder .big-icon { font-size: 80px; opacity: 0.3; }
+  .trainer-photo-placeholder p {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  .trainer-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--red);
+    color: var(--white);
+    padding: 16px 24px;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .trainer-badge strong { font-size: 22px; display: block; }
+
+  .trainer-x {
+    position: absolute;
+    top: -16px;
+    left: -16px;
+    width: 80px;
+    height: 80px;
+    opacity: 0.25;
+  }
+
+  .trainer-x::before, .trainer-x::after {
+    content: '';
+    position: absolute;
+    background: var(--red);
+    width: 100%;
+    height: 8px;
+    top: 50%;
+    left: 0;
+    transform-origin: center;
+  }
+
+  .trainer-x::before { transform: translateY(-50%) rotate(45deg); }
+  .trainer-x::after { transform: translateY(-50%) rotate(-45deg); }
+
+  .trainer-info { }
+
+  .trainer-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 0.9;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .trainer-name span { color: var(--red); }
+
+  .trainer-title {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .trainer-bio {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(240,234,224,0.75);
+    margin-bottom: 40px;
+  }
+
+  .achievements {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .achievement {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: var(--dark2);
+    border-left: 3px solid var(--red-dark);
+    transition: border-color 0.2s;
+  }
+
+  .achievement:hover { border-left-color: var(--red); }
+
+  .ach-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+
+  .ach-text {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.4;
+    letter-spacing: 0.3px;
+  }
+
+  /* ─── SCHEDULE SECTION ─── */
+  .schedule-section {
+    background: linear-gradient(180deg, var(--dark) 0%, var(--black) 100%);
+    border-top: 1px solid rgba(155,42,0,0.2);
+  }
+
+  .schedule-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 40px;
+  }
+
+  .schedule-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .schedule-grid {
+    display: grid;
+    gap: 2px;
+  }
+
+  .schedule-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 1fr 1fr;
+    gap: 2px;
+  }
+
+  .schedule-cell {
+    background: var(--dark2);
+    padding: 20px 24px;
+    font-size: 14px;
+    transition: background 0.2s;
+  }
+
+  .schedule-cell:hover { background: rgba(155,42,0,0.12); }
+
+  .schedule-cell.header {
+    background: var(--red-dark);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    padding: 12px 24px;
+  }
+
+  .schedule-cell.time {
+    background: rgba(155,42,0,0.12);
+    color: var(--red);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+  }
+
+  .schedule-cell.empty {
+    background: rgba(255,255,255,0.02);
+    color: transparent;
+  }
+
+  .class-tag {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  .class-age {
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  .tag-red { color: var(--red); }
+
+  /* ─── BOOKING FORM ─── */
+  .booking-section {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .booking-section::before {
+    content: 'IXS';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 400px;
+    color: rgba(155,42,0,0.04);
+    right: -80px;
+    top: 50%;
+    transform: translateY(-50%);
+    letter-spacing: -20px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .booking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    position: relative;
+    z-index: 1;
+  }
+
+  .booking-left .section-title { color: var(--cream); }
+
+  .booking-pitch {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(240,234,224,0.65);
+    margin-bottom: 40px;
+  }
+
+  .free-lesson {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(155,42,0,0.15);
+    border: 1px solid rgba(155,42,0,0.4);
+    padding: 16px 24px;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+
+  .free-lesson .fl-icon { font-size: 24px; }
+  .free-lesson .fl-text { font-size: 13px; letter-spacing: 1px; color: var(--cream); line-height: 1.4; }
+  .free-lesson .fl-text strong { color: var(--red); display: block; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; }
+
+  /* FORM */
+  .booking-form {
+    background: var(--dark2);
+    padding: 48px 40px;
+    position: relative;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+  }
+
+  .booking-form::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--red), var(--red-dark));
+  }
+
+  .form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    color: var(--cream);
+    margin-bottom: 32px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 8px;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--white);
+    padding: 14px 16px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--red);
+    background: rgba(155,42,0,0.06);
+  }
+
+  .form-select {
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .form-select option {
+    background: var(--dark);
+    color: var(--white);
+  }
+
+  .form-textarea {
+    resize: none;
+    height: 80px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-submit {
+    width: 100%;
+    background: var(--red);
+    color: var(--white);
+    padding: 16px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 4px;
+    border: none;
+    cursor: pointer;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    margin-top: 8px;
+    transition: background 0.2s, transform 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-submit:hover {
+    background: var(--red-bright);
+    transform: translateY(-2px);
+  }
+
+  .form-note {
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 1px;
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  /* ─── STATS STRIP ─── */
+  .stats-strip {
+    background: var(--red-dark);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 32px 20px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(240,234,224,0.6);
+    font-weight: 300;
+  }
+
+  /* ─── CONTACT / FOOTER ─── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(155,42,0,0.4);
+    padding: 60px 40px 40px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 32px;
+  }
+
+  .footer-brand .brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--cream);
+    letter-spacing: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+
+  .brand-name .fx { color: var(--red); }
+
+  .footer-tagline {
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 280px;
+  }
+
+  .footer-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: var(--cream);
+    margin-bottom: 20px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--cream); }
+
+  .contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .ci-icon { font-size: 16px; flex-shrink: 0; }
+  .ci-text { font-size: 13px; font-weight: 300; color: var(--gray); line-height: 1.5; }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(136,136,136,0.5);
+    text-transform: uppercase;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 12px;
+  }
+
+  .social-link {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 16px;
+    transition: background 0.2s, color 0.2s;
+    clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+  }
+
+  .social-link:hover {
+    background: var(--red);
+    color: var(--white);
+  }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal {
+    background: var(--dark2);
+    padding: 48px;
+    max-width: 480px;
+    width: 90%;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s;
+  }
+
+  .modal-overlay.active .modal { transform: translateY(0); }
+
+  .modal::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--red), var(--red-dark));
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 20px;
+    background: none;
+    border: none;
+    color: var(--gray);
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+
+  .modal-close:hover { color: var(--white); }
+
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 3px;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .modal-sub {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 32px;
+    letter-spacing: 1px;
+    line-height: 1.5;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+
+    section { padding: 70px 20px; }
+
+    .trainer-grid { grid-template-columns: 1fr; gap: 48px; }
+    .trainer-photo-frame { aspect-ratio: 4/3; }
+    .trainer-badge { bottom: -16px; right: 0; }
+
+    .booking-grid { grid-template-columns: 1fr; gap: 48px; }
+
+    .stats-inner { grid-template-columns: 1fr 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+    .footer-top { grid-template-columns: 1fr; gap: 40px; }
+
+    .schedule-row { grid-template-columns: 90px 1fr; }
+    .schedule-cell:nth-child(3), .schedule-cell:nth-child(4) { display: none; }
+    .schedule-cell.header:nth-child(3), .schedule-cell.header:nth-child(4) { display: none; }
+
+    .achievements { grid-template-columns: 1fr; }
+
+    .form-row { grid-template-columns: 1fr; }
+
+    .booking-form { padding: 32px 24px; }
+  }
+
+  /* Success state */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 32px;
+  }
+
+  .success-msg .s-icon { font-size: 48px; margin-bottom: 16px; }
+  .success-msg h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .success-msg p { font-size: 14px; color: var(--gray); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark"><span class="i-letter">I</span><span class="x-cross">X</span><span class="s-letter">S</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#disciplines">Дисциплины</a></li>
+    <li><a href="#trainer">Тренер</a></li>
+    <li><a href="#schedule">Расписание</a></li>
+    <li><a href="#booking" class="nav-cta">Записаться</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Махачкала · Зал боевых искусств</p>
+    <div class="hero-logo">
+      <span class="i-letter">I</span><span class="x-letter">X</span><span class="s-letter">S</span>
+    </div>
+    <p class="hero-tagline">Fight Club <span>·</span> Единоборства</p>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Тхэквондо · Кикбоксинг · Самооборона · ОФП</p>
+    <div class="hero-buttons">
+      <a href="#booking" class="btn-primary">Записаться на пробное</a>
+      <a href="#disciplines" class="btn-secondary">Программы</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Смотреть</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-number">10+</div>
+      <div class="stat-label">Лет опыта</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">50+</div>
+      <div class="stat-label">Учеников</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">30+</div>
+      <div class="stat-label">Медалей</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">1 ДАН</div>
+      <div class="stat-label">Kukkiwon WTF</div>
+    </div>
+  </div>
+</div>
+
+<!-- DISCIPLINES -->
+<div class="disciplines-section section-full">
+  <div class="disciplines-inner">
+    <p class="section-label">Что мы преподаём</p>
+    <h2 class="section-title">Дисциплины</h2>
+    <div class="disciplines-grid">
+      <div class="discipline-card">
+        <span class="disc-icon">🥋</span>
+        <div class="disc-name">Тхэквондо</div>
+        <p class="disc-desc">Олимпийский вид спорта. Техника ударов ногами, работа в стойке, спарринг, пумсе. Подготовка к соревнованиям любого уровня.</p>
+      </div>
+      <div class="discipline-card">
+        <span class="disc-icon">🥊</span>
+        <div class="disc-name">Кикбоксинг</div>
+        <p class="disc-desc">Комплексная ударная техника руками и ногами. Отработка комбинаций на мешках и в парах. Работа на ринге.</p>
+      </div>
+      <div class="discipline-card">
+        <span class="disc-icon">🛡️</span>
+        <div class="disc-name">Самооборона</div>
+        <p class="disc-desc">Практичные навыки для защиты себя и близких. Техники захватов, освобождения, работа в ограниченном пространстве.</p>
+      </div>
+      <div class="discipline-card">
+        <span class="disc-icon">💪</span>
+        <div class="disc-name">ОФП / Фитнес</div>
+        <p class="disc-desc">Общая физическая подготовка с боевым уклоном. Выносливость, взрывная сила, координация. Для тех, кто хочет быть в форме.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRAINER -->
+<section id="trainer" class="trainer-section">
+  <div class="trainer-grid">
+    <div class="trainer-visual">
+      <div class="trainer-x"></div>
+      <div class="trainer-photo-frame">
+        <div class="trainer-photo-placeholder">
+          <span class="big-icon">🥋</span>
+          <p>Фото тренера</p>
+        </div>
+      </div>
+      <div class="trainer-badge">
+        <strong>КМС</strong>
+        Кандидат в<br>Мастера Спорта
+      </div>
+    </div>
+    <div class="trainer-info">
+      <p class="section-label">Ваш тренер</p>
+      <h2 class="trainer-name">Омар<br><span>Магомедов</span></h2>
+      <p class="trainer-title">Тренер · Чемпион · Наставник</p>
+      <p class="trainer-bio">Профессиональный тренер по единоборствам с многолетним опытом выступлений на соревнованиях международного и российского уровня. Обладатель 1 дана по тхэквондо (Kukkiwon, WTF). Чемпион Республики Дагестан, призёр открытых турниров в весовой категории до 87 кг.</p>
+      <div class="achievements">
+        <div class="achievement">
+          <span class="ach-icon">🏅</span>
+          <span class="ach-text">Чемпион Республики Дагестан</span>
+        </div>
+        <div class="achievement">
+          <span class="ach-icon">🎖️</span>
+          <span class="ach-text">1 Дан Тхэквондо — Kukkiwon WTF (2019)</span>
+        </div>
+        <div class="achievement">
+          <span class="ach-icon">🏆</span>
+          <span class="ach-text">30+ медалей чемпионатов и турниров</span>
+        </div>
+        <div class="achievement">
+          <span class="ach-icon">⭐</span>
+          <span class="ach-text">Кандидат в Мастера Спорта России</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<div class="schedule-section section-full" id="schedule">
+  <div class="schedule-inner">
+    <div class="schedule-header">
+      <div>
+        <p class="section-label">Расписание занятий</p>
+        <h2 class="section-title">График</h2>
+      </div>
+      <a href="#booking" class="btn-primary">Записаться</a>
+    </div>
+    <div class="schedule-grid">
+      <div class="schedule-row">
+        <div class="schedule-cell header">Время</div>
+        <div class="schedule-cell header">Пн / Ср / Пт</div>
+        <div class="schedule-cell header">Вт / Чт</div>
+        <div class="schedule-cell header">Сб</div>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-cell time">10:00</div>
+        <div class="schedule-cell">
+          <span class="class-tag">ОФП / Фитнес</span>
+          <div class="class-age">Взрослые · Индивидуально</div>
+        </div>
+        <div class="schedule-cell empty">—</div>
+        <div class="schedule-cell">
+          <span class="class-tag tag-red">Открытая тренировка</span>
+          <div class="class-age">Все уровни</div>
+        </div>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-cell time">16:00</div>
+        <div class="schedule-cell">
+          <span class="class-tag">Тхэквондо — Дети</span>
+          <div class="class-age">6–12 лет · Группа</div>
+        </div>
+        <div class="schedule-cell">
+          <span class="class-tag">Кикбоксинг — Дети</span>
+          <div class="class-age">8–14 лет · Группа</div>
+        </div>
+        <div class="schedule-cell empty">—</div>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-cell time">18:00</div>
+        <div class="schedule-cell">
+          <span class="class-tag">Тхэквондо — Подростки</span>
+          <div class="class-age">13–17 лет · Группа</div>
+        </div>
+        <div class="schedule-cell">
+          <span class="class-tag">Самооборона</span>
+          <div class="class-age">Взрослые · Группа</div>
+        </div>
+        <div class="schedule-cell empty">—</div>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-cell time">20:00</div>
+        <div class="schedule-cell">
+          <span class="class-tag tag-red">Взрослые · Спарринг</span>
+          <div class="class-age">18+ · Продвинутые</div>
+        </div>
+        <div class="schedule-cell">
+          <span class="class-tag">Индивидуальные</span>
+          <div class="class-age">По записи</div>
+        </div>
+        <div class="schedule-cell empty">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING -->
+<section id="booking" class="booking-section">
+  <div class="booking-grid">
+    <div class="booking-left">
+      <p class="section-label">Запись на занятие</p>
+      <h2 class="section-title">Начни<br>сегодня</h2>
+      <p class="booking-pitch">Первое пробное занятие — бесплатно. Приходи сам или приводи ребёнка. Тренер оценит уровень подготовки и подберёт подходящую программу.</p>
+      <div class="free-lesson">
+        <span class="fl-icon">🎯</span>
+        <div class="fl-text">
+          <strong>Первое занятие</strong>
+          Бесплатно для всех новых учеников
+        </div>
+      </div>
+    </div>
+    <div class="booking-form" id="booking-form-wrap">
+      <div class="form-title">Записаться</div>
+      <div class="form-group">
+        <label class="form-label">Имя *</label>
+        <input type="text" class="form-input" id="f-name" placeholder="Ваше имя">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Телефон *</label>
+          <input type="tel" class="form-input" id="f-phone" placeholder="+7 (___) ___-__-__">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Возраст</label>
+          <input type="text" class="form-input" id="f-age" placeholder="Ваш возраст">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Дисциплина</label>
+        <select class="form-select" id="f-discipline">
+          <option value="">Выберите программу</option>
+          <option>Тхэквондо (дети)</option>
+          <option>Тхэквондо (взрослые)</option>
+          <option>Кикбоксинг</option>
+          <option>Самооборона</option>
+          <option>ОФП / Фитнес</option>
+          <option>Индивидуальные занятия</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Комментарий</label>
+        <textarea class="form-textarea" id="f-comment" placeholder="Опыт, цели, пожелания..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Отправить заявку</button>
+      <p class="form-note">Мы свяжемся с вами в течение дня</p>
+
+      <div class="success-msg" id="success-msg">
+        <div class="s-icon">✅</div>
+        <h3>Заявка принята!</h3>
+        <p>Тренер свяжется с вами в ближайшее время для подтверждения.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand-name">I<span class="fx">X</span>S</div>
+        <p class="footer-tagline">Fight Club IXS — зал единоборств в Махачкале. Тхэквондо, кикбоксинг, самооборона для детей и взрослых.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Навигация</p>
+        <ul class="footer-links">
+          <li><a href="#disciplines">Дисциплины</a></li>
+          <li><a href="#trainer">Тренер</a></li>
+          <li><a href="#schedule">Расписание</a></li>
+          <li><a href="#booking">Записаться</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Контакты</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <span class="ci-icon">📍</span>
+            <span class="ci-text">Махачкала,<br>ул. …, д. …</span>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">📞</span>
+            <span class="ci-text">+7 (___) ___-__-__</span>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">🕐</span>
+            <span class="ci-text">Пн–Пт: 10:00–21:00<br>Сб: 10:00–15:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Fight Club IXS · Все права защищены</p>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Instagram">📷</a>
+        <a href="#" class="social-link" title="VK">В</a>
+        <a href="#" class="social-link" title="Telegram">✈</a>
+        <a href="#" class="social-link" title="WhatsApp">💬</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function submitForm() {
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+
+  if (!name || !phone) {
+    document.getElementById('f-name').style.borderColor = name ? '' : 'var(--red)';
+    document.getElementById('f-phone').style.borderColor = phone ? '' : 'var(--red)';
+    return;
+  }
+
+  // Show success
+  const form = document.getElementById('booking-form-wrap');
+  const formInputs = form.querySelectorAll('.form-group, .form-title, .form-submit, .form-note');
+  formInputs.forEach(el => el.style.display = 'none');
+  document.getElementById('success-msg').style.display = 'block';
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.discipline-card, .achievement, .stat-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
